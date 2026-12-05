@@ -14,14 +14,16 @@ pipeline {
 
         stage('Build & Test') {
             steps {
-                bat 'mvn -B clean test'
+                dir('learnjenkins'){
+                  bat 'mvn -B clean test'
+                }
             }
         }
     }
-
+      
     post {
         always {
-            junit allowEmptyResults: true, testResults: 'target/surefire-reports/*.xml'
+            junit allowEmptyResults: true, testResults: 'learnjenkins/target/surefire-reports/*.xml'
         }
     }
 }
